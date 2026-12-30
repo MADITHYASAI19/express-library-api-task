@@ -1,5 +1,6 @@
 const express = require('express');
 const books = require('../data/books');
+const validateBook = require('../middleware/validateBook');
 
 const router = express.Router();
 
@@ -25,7 +26,7 @@ router.get('/:id', (req, res) => {
   res.json(book);
 });
 
-router.post('/', (req, res) => {
+router.post('/', validateBook, (req, res) => {
   const highestId = books.reduce((highest, book) => Math.max(highest, book.id), 0);
   const newBook = {
     id: highestId + 1,
@@ -38,7 +39,7 @@ router.post('/', (req, res) => {
   res.status(201).json(newBook);
 });
 
-router.put('/:id', (req, res) => {
+router.put('/:id', validateBook, (req, res) => {
   const book = books.find((item) => item.id === Number(req.params.id));
 
   if (!book) {
